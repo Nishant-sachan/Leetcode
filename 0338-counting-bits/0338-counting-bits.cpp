@@ -1,22 +1,17 @@
 class Solution {
 public:
-    int solve(int a){
-        int c=0;
-        int r;
-        while(a!=0){
-            r=a%2;
-            if(r==1){
-                c++;
-            }
-            a=a/2;
-
-        }
-        return c;
-    }
     vector<int> countBits(int n) {
-        vector<int> res;
+        vector<int> res(n+1);
+        if(n==0){
+            res[0]=0;
+        }
         for (int i=0;i<n+1;i++){
-            res.push_back(solve(i));
+            if(i%2!=0){
+                res[i]=res[i/2]+1;
+            }
+            else{
+                res[i]=res[i/2];
+            }
         }
         return res;
     }
