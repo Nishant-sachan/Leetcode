@@ -5,11 +5,11 @@ public:
             return n;
         }
 
-        if(dp[n] != -1) {
-            return dp[n];
+        if(dp[n] == -1) {
+            return dp[n] = solve(n-1,dp) + solve(n-2,dp);
         }
 
-        return dp[n] = solve(n-1,dp) + solve(n-2,dp);
+        return dp[n];
     }
 
     int fib(int n) {
