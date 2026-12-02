@@ -13,10 +13,6 @@ public:
     }
 
     int fib(int n) {
-        if(n <= 1) {
-            return n;
-        }
-
         vector<int> dp(n+1,-1);
         return solve(n,dp);
     }
