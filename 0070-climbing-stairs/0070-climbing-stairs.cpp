@@ -5,12 +5,15 @@ public:
             return n;
         }
         vector<int> v(n+1);
-        v[0]=0;
-        v[1]=1;
-        v[2]=2;
+        int a=1;
+        int b=2;
+        int c;
         for(int i=3; i<=n;i++){
-            v[i]=v[i-1]+v[i-2];
+           c=a+b;
+           int t=b;
+           b=c;
+           a=t;
         }
-        return v[n];
+        return c;
     }
 };
